@@ -65,6 +65,6 @@ humidity_manaus %>%
   labs(
     title = "Umidade Relativa de Manaus (2010 - 2020)",
     x = "Data",
-    y = "Umidade Relativa"
+    y = "Umidade relativa do ar (%)"
   )
 ```

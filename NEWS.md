@@ -1,4 +1,7 @@
-# amazonasdatahub 1.2.1
+# amazonasdatahub 1.2.2
+
+* FIX/DOCS
+  * y label from Portuguese example changed.
 
 * Initial CRAN submission.
 * Breaking changes:

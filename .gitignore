@@ -5,6 +5,7 @@
 data/experimental.rda
 
 codes/
+scripts/
 
 insert_dataset.R
 start.sh

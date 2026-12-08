@@ -182,6 +182,6 @@ Em BibTex para LaTeX:
   author = {Nelson Geraldo Aquino de Carvalho and Leonardo Brandão Freitas do Nascimento},
   year   = {2026},
   note   = {R package version 1.2.1},
-  url    = {[https://onelsoncarvalho.github.io/amazonasdatahub/](https://onelsoncarvalho.github.io/amazonasdatahub/)}
+  url    = {https://onelsoncarvalho.github.io/amazonasdatahub/}
 }
 ```
