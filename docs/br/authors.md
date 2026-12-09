@@ -1,12 +1,12 @@
-# Authors and Citation
+# Autores e citação
 
-## Authors
+## Autores
 
-- **Nelson Carvalho**. Author, maintainer.
+- **Nelson Carvalho**. Autor, mantenedor.
 
-- **Leonardo Nascimento**. Author.
+- **Leonardo Nascimento**. Autor.
 
-## Citation
+## Citação
 
 Carvalho N, Nascimento L (2026). *amazonasdatahub: Integrating Data,
 Research, and Education*. R package version 1.2.2,

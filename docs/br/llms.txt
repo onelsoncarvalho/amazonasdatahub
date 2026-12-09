@@ -186,9 +186,9 @@ Em BibTex para LaTeX:
 }
 ```
 
-# Package index
+# Índice de pacotes
 
-## All functions
+## Todas as funções
 
 - [`agriculture_amazonas`](https://onelsoncarvalho.github.io/amazonasdatahub/br/reference/agriculture_amazonas.md)
   : agriculture_amazonas - Plant production data from the Institute of
@@ -214,49 +214,49 @@ Em BibTex para LaTeX:
   : srl_muni - School Read Levels - Physical literacy and reading
   performance of amazonian schoolchildren
 
-# Articles
+# Artigos
 
 ### Agropecuária
 
 Dados sobre produção agrícola e pecuária no estado do Amazonas.
 
-- [agriculture_amazonas](https://onelsoncarvalho.github.io/amazonasdatahub/br/articles/br/agriculture_amazonas.md):
+- [agriculture_amazonas](https://onelsoncarvalho.github.io/amazonasdatahub/br/articles/agriculture_amazonas.md):
 
 ### Saúde
 
 Indicadores epidemiológicos de notificações de infecções e agravos em
 saúde.
 
-- [aids_amazonas](https://onelsoncarvalho.github.io/amazonasdatahub/br/articles/br/aids_amazonas.md):
-- [malaria_amazonas](https://onelsoncarvalho.github.io/amazonasdatahub/br/articles/br/malaria_amazonas.md):
+- [aids_amazonas](https://onelsoncarvalho.github.io/amazonasdatahub/br/articles/aids_amazonas.md):
+- [malaria_amazonas](https://onelsoncarvalho.github.io/amazonasdatahub/br/articles/malaria_amazonas.md):
 
 ### Economia
 
 Séries temporais/indicadores do Produto Interno Bruto (PIB) do Amazonas.
 
-- [gdp_amazonas](https://onelsoncarvalho.github.io/amazonasdatahub/br/articles/br/gdp_amazonas.md):
+- [gdp_amazonas](https://onelsoncarvalho.github.io/amazonasdatahub/br/articles/gdp_amazonas.md):
 
 ### Clima e Meio Ambiente
 
 Dados meteorológicos, umidade do ar em Manaus e cota dos níveis de rios.
 
-- [humidity_manaus](https://onelsoncarvalho.github.io/amazonasdatahub/br/articles/br/humidity_manaus.md):
+- [humidity_manaus](https://onelsoncarvalho.github.io/amazonasdatahub/br/articles/humidity_manaus.md):
 
 ### Meio Ambiente
 
-Cota dos nível do Rio Negro
+Cota do nível do Rio Negro
 
-- [rionegro_amazonas](https://onelsoncarvalho.github.io/amazonasdatahub/br/articles/br/rionegro_amazonas.md):
+- [rionegro_amazonas](https://onelsoncarvalho.github.io/amazonasdatahub/br/articles/rionegro_amazonas.md):
 
 ### Segurança Rodoviária
 
 Registros e ocorrências de acidentes de trânsito
 
-- [prf_amazonas](https://onelsoncarvalho.github.io/amazonasdatahub/br/articles/br/prf_amazonas.md):
+- [prf_amazonas](https://onelsoncarvalho.github.io/amazonasdatahub/br/articles/prf_amazonas.md):
 
 ### Educação
 
 Pesquisas de desempenho escolar e letramento físico no ambiente
 educacional
 
-- [srl_muni](https://onelsoncarvalho.github.io/amazonasdatahub/br/articles/br/srl_muni.md):
+- [srl_muni](https://onelsoncarvalho.github.io/amazonasdatahub/br/articles/srl_muni.md):

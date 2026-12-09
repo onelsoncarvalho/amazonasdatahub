@@ -1,136 +1,128 @@
-# gdp_amazonas - Gross Domestic Product - GDP of Amazonas
+# gdp_amazonas
 
-This database contains information about the Gross Domestic Product
-(GDP) of the state of Amazonas over the years (from 2010 to 2021). It
-includes values in R\$ 1,000,000.
+Produto Interno Bruto - PIB do Amazonas
 
-## Usage
+### Descrição
+
+Essa base possui dados sobre o Produto Interno Bruto (PIB) do Estado do
+Amazonas no decorrer dos anos (de 2010 até 2021). Inclui valores em R\$
+1,000,000.
+
+### Uso
 
 ``` r
 gdp_amazonas
 ```
 
-## Format
+### Formato
 
-### \`gdp_amazonas' A data frame with 48 rows and 21 columns:
+‘gdp_amazonas’ Um data frame com 48 linhas e 21 colunas
 
-- year:
+#### year
 
-  Indicates the year in which the GDP info was collected
+Indica o ano de observação do PIB.
 
-- quarter:
+#### quarter
 
-  Specifies the quarter of the year
+Especifica o trimestre do ano
 
-- agriculture:
+#### agriculture
 
-  Refers to the economic output from agricultural activities, including
-  cultivation, harvesting, and logistical support after harvest
+Refere-se à produção econômica das atividades agrícolas, incluindo
+cultivo, colheita e suporte logístico pós-colheita.
 
-- livestock:
+#### livestock
 
-  Represents the economic contribution from livestock farming, covering
-  meat, dairy production, and related support services
+Representa a contribuição econômica da pecuária, abrangendo a produção
+de carne, laticínios e serviços de suporte relacionados.
 
-- forest_fishing_prod:
+#### forest_fishing_prod
 
-  Outputs from forestry (timber and non-timber products), fishing
-  activities and aquaculture (fish farming)
+Produção proveniente da silvicultura (produtos madeireiros e não
+madeireiros), atividades pesqueiras e aquicultura (criação de peixes).
 
-- extractive_ind:
+#### extractive_ind
 
-  Extractive industries of natural resources as minearls and oil
+Indústrias extrativas de recursos naturais, como minerais e petróleo.
 
-- manufacturing_ind:
+#### manufacturing_ind
 
-  Refers to the transformation of raw materials into finished goods
-  industries
+Refere-se à transformação de matérias-primas em produtos acabados.
 
-- basic_infrastructure:
+#### basic_infrastructure
 
-  Encompasses services related to electricity and gas generation, water
-  supply, sewage treatment, and waste management.
+Abrange serviços relacionados à geração de eletricidade e gás,
+abastecimento de água, tratamento de esgoto e gestão de resíduos.
 
-- construction:
+#### vehicle_retail_repair
 
-  Represents economic activities related to building construction.
+Inclui todas as atividades comerciais relacionadas à venda de bens e
+serviços, bem como serviços de reparo de veículos.
 
-- vehicle_retail_repair:
+#### transport_storage_post
 
-  Includes all commercial activities related to selling goods and
-  services as well as vehicle repair services.
+Abrange serviços relacionados ao transporte de pessoas e mercadorias,
+instalações de armazenamento e serviços postais.
 
-- transport_storage_post:
+#### accomodation_food
 
-  Covers services related to transporting people and goods, storage
-  facilities, and postal services.
+Refere-se às atividades econômicas em setores relacionados ao turismo,
+como hotéis e restaurantes.
 
-- accomodation_food:
+#### financial_activities
 
-  Refers to economic activities in tourism-related sectors such as
-  hotels and restaurants.
+Inclui bancos, instituições financeiras, companhias de seguros e
+diversos serviços financeiros.
 
-- information_communication:
+#### real_state_activities
 
-  Encompasses sectors dealing with information technology and
-  telecommunications.
+Refere-se às transações envolvendo compra, venda ou aluguel de
+propriedades.
 
-- financial_activities:
+#### professional_activities
 
-  Includes banks, financial institutions, insurance companies, and
-  various financial services.
+Abrange uma ampla gama de serviços profissionais especializados,
+incluindo consultoria e suporte administrativo.
 
-- real_state_activities:
+#### public_admin_defense_health_edu
 
-  Refers to transactions involving buying, selling, or renting
-  properties.
+Representa os gastos do setor público com administração governamental,
+defesa nacional, educação pública, serviços de saúde e programas de
+seguridade social.
 
-- professional_activities:
+#### private_edu_health
 
-  Covers a wide range of specialized professional services including
-  consulting and administrative support.
+Refere-se a instituições educacionais e provedores de serviços de saúde
+que operam no setor privado.
 
-- public_admin_defense_health_edu:
+#### art_culture_sport
 
-  Represents public sector spending on government administration,
-  national defense, public education, health care services, and social
-  security programs.
+Abrange atividades relacionadas ao entretenimento, eventos culturais,
+instalações esportivas e outros setores orientados a serviços.
 
-- private_edu_health:
+#### domestic_services
 
-  Refers to educational institutions and health care providers operating
-  in the private sector.
+Inclui serviços pessoais prestados em domicílios, como limpeza ou
+cuidados pessoais.
 
-- art_culture_sport:
+#### taxes
 
-  Encompasses activities related to entertainment, cultural events,
-  sports facilities, and other service-oriented sectors.
+Representa os impostos cobrados sobre bens e serviços incluídos nos
+cálculos do PIB.
 
-- domestic_services:
-
-  Includes personal services provided within households such as cleaning
-  or caregiving.
-
-- taxes:
-
-  Represents taxes levied on goods and services included in GDP
-  calculations.
-
-## Source
+### Fonte
 
 Scientific Journal of Applied Social and Clinical Science - TIME SERIES
-ANALYSIS FOR THE QUARTERLY GROSS DOMESTIC PRODUCT OF AMAZONAS
+ANALYSIS FOR THE QUARTERLY GROSS DOMESTIC PRODUCT OF AMAZONAS.
 
-## Examples
+### Exemplos
 
 ``` r
-# \donttest{
-# Time series - Gross Domestic Product of Amazonas
-# Loading dplyr and ggplot2
 require(dplyr)
 require(ggplot2)
+require(amazonasdatahub)
 
-# Selecting only year and taxes and ploting
+# Selecionando taxes e year
 gdp_amazonas %>%
   select(year, taxes) %>%
   ggplot(., aes(x = year, y = taxes)) +
@@ -145,13 +137,11 @@ gdp_amazonas %>%
     plot.title = element_text(face = "bold", size = 16)
   ) +
   labs(
-    x = "Year",
-    y = "Taxes",
-    title = "Quarterly GDP of Amazonas",
+    x = "Ano",
+    y = "Impostos",
+    title = "PIB trimestral do Amazonas",
     subtitle = "2010 - 2021"
   )
-#> Warning: Using `size` aesthetic for lines was deprecated in ggplot2 3.4.0.
-#> ℹ Please use `linewidth` instead.
-
-# }
 ```
+
+![](gdp_amazonas_files/figure-html/unnamed-chunk-2-1.png)

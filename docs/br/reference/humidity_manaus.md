@@ -1,63 +1,69 @@
-# humidity_manaus - Time series with Extreme Values of Limited Range
+# humidity_manaus
 
-A time series dataset consisting of the minimum relative humidity
-observed in the city of Manaus from January 2009 to December 2020. This
-dataset is a sample of size n = 144 monthly blocks.
+Séries temporais com valores extremos de intervalo limitado
 
-## Usage
+### Descrição
+
+Uma base de dados de séries temporais que consiste no mínimo de umidade
+relativa observada na cidade de Manaus, de janeiro de 2009 até dezembro
+de 2020. Essa base de dados é uma amostra com tamanho n = 144 blocos
+mensais.
+
+### Uso
 
 ``` r
 humidity_manaus
 ```
 
-## Format
+### Formato
 
-### \`humidity_manaus' A tibble with 144 rows and 5 columns
+‘humidity_manaus’ Uma tibble com 144 linhas e 5 colunas.
 
-- year:
+#### year
 
-  The year in which this data was observed
+Ano na qual a observação foi feita.
 
-- rh:
+#### rh
 
-  Relative Humidity
+Umidade Relativa (Relative Humidity)
 
-- dbt:
+#### dbt
 
-  Dry Bulb Temperature
+Temperatura do Búlbo Seco (Dry Bulb Temperature)
 
-- wbt:
+#### wbt
 
-  Wet Bulb Temperature
+Temperatura do Búlbo Úmido (Wet Bulb Temperature)
 
-- month:
+#### month
 
-  The month in which this data was observed
+Mês na qual a observação foi feita.
 
-## Source
+### Fonte
 
 NASCIMENTO, Leonardo Brandão Freitas; LIMA, Max Sousa; DUCZMAL, Luiz H.
 P-min-stable regression models for time series with extreme values of
 limited range. Environmetrics, Issue 2, v. 36, 2025.
 
-## Examples
+### Exemplos
 
 ``` r
-# Relative humidity time series of Amazonas
-# Loading dplyr and ggplot to structure the data
+require(amazonasdatahub)
 require(dplyr)
 require(ggplot2)
 
-# Creating date column and plotting the time series
+# Criando variavel de data unindo ano e mes, e em seguida,
+# plotando o grafico
 humidity_manaus %>%
   mutate(date = as.Date(paste0(year, "-", month, "-","01"))) %>%
   ggplot(aes(x = date, y = rh)) +
   geom_line() +
   theme_minimal() +
   labs(
-    title = "Relative Humidity of Amazonas (2010 - 2020)",
-    x = "Date",
-    y = "Relative Humidity"
+    title = "Umidade Relativa de Manaus (2010 - 2020)",
+    x = "Data",
+    y = "Umidade relativa do ar (%)"
   )
-
 ```
+
+![](humidity_manaus_files/figure-html/unnamed-chunk-2-1.png)

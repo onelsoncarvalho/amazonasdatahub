@@ -1,57 +1,60 @@
-# rionegro_amazonas - A dataset of the Rio Negro River (Amazonas) level from 2003 to 2023
+# rionegro_amazonas
 
-This dataset contains data of the Rio Negro River level in the state of
-Amazonas (Brazil), compiling information on years, semesters and days,
-along with the river's level in meters and whether it filled or dropped
-(in centimeters).
+Uma base de dados do nível do Rio Negro (Amazonas) de 2003 a 2023.
 
-## Usage
+### Descrição
+
+Essa base de dados possui dados do nível do Rio Negro, do Estado do
+Amazonas (Brasil), compilando informações de anos, semestres e dias,
+junto com o nível do rio em metros e se encheu ou vazou (em
+centímetros).
+
+### Uso
 
 ``` r
 rionegro_amazonas
 ```
 
-## Format
+### Formato
 
-### \`rionegro_amazonas' A data frame with 8003 rows and 7 columns:
+‘rionegro_amazonas’ Um data frame com 8003 linhas e 7 colunas:
 
-- level_m:
+#### level_m
 
-  River level in meters
+Nível do rio em metros
 
-- increase_decrease_cm:
+#### increase_decrease_cm
 
-  Wheter the river level filled or dropped (in centimeters)
+Se o nível do rio encheu ou vazou (em centímetros)
 
-- day:
+#### day
 
-  Measurement day
+Dia da medição
 
-- month:
+#### month
 
-  Measurement month
+Mês da medição
 
-- year:
+#### year
 
-  Measurement year
+Ano da medição
 
-- semester:
+#### semester
 
-  Measurement semester
+Semestre da medição
 
-## Source
+### Fonte
 
 Porto de Manaus. Nível do Rio Negro.
-https://portodemanaus.com.br/nivel-do-rio-negro/.
+<https://portodemanaus.com.br/nivel-do-rio-negro/>.
 
-## Examples
+### Exemplos
 
 ``` r
-# Rio Negro - Boxplot (water level by year)
-
-# Loading ggplot
+# Boxplots do nível de água (em metros) do Rio Negro (Amazonas)
 require(ggplot2)
 require(dplyr)
+require(amazonasdatahub)
 
 rionegro_amazonas %>%
   ggplot(aes(x = year, y = level_m, group = year)) +
@@ -59,8 +62,9 @@ rionegro_amazonas %>%
   geom_boxplot() +
   theme_minimal() +
   labs(
-    x = "Year",
-    y = "Water level (m)"
+    x = "Ano",
+    y = "Nível do rio (m)"
   )
-
 ```
+
+![](rionegro_amazonas_files/figure-html/unnamed-chunk-2-1.png)

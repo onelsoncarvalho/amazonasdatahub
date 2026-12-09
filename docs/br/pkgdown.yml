@@ -1,8 +1,16 @@
 pandoc: 3.7.0.2
 pkgdown: 2.2.0
 pkgdown_sha: ~
-articles: {}
-last_built: 2026-12-08T13:51Z
+articles:
+  agriculture_amazonas: agriculture_amazonas.html
+  aids_amazonas: aids_amazonas.html
+  gdp_amazonas: gdp_amazonas.html
+  humidity_manaus: humidity_manaus.html
+  malaria_amazonas: malaria_amazonas.html
+  prf_amazonas: prf_amazonas.html
+  rionegro_amazonas: rionegro_amazonas.html
+  srl_muni: srl_muni.html
+last_built: 2026-12-08T15:25Z
 urls:
   reference: https://onelsoncarvalho.github.io/amazonasdatahub/br/reference
   article: https://onelsoncarvalho.github.io/amazonasdatahub/br/articles

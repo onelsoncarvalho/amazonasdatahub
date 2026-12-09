@@ -1,105 +1,144 @@
-# srl_muni - School Read Levels - Physical literacy and reading performance of amazonian schoolchildren
+# srl_muni
 
-This is a dataset from an association, cross-sectional, quantitative
-study carried out with Amazonian schoolchildren (n=100; aged between 10
-and 13 years) from 3 public schools in the municipality of Borba
+Physical Literacy (Letramento Físico) e Desempenho em Leitura de
+crianças de escolas do Amazonas: um estudo de associação
+
+### Descrição
+
+Uma base de dados com o objetivo de investigar a associação entre
+Letramento Físico e Desempenho em Leitura de escolares amazônicos.
+Método: Trata-se de um estudo de associação, transversal e de abordagem
+quantitativa realizado com estudantes de escolas do Amazonas (n=100;
+idade entre 10 e 13 anos) de 3 escolas públicas do município de Borba
 (Amazonas).
 
-## Usage
+### Uso
 
 ``` r
 srl_muni
 ```
 
-## Format
+### Formato
 
-### \`srl_muni' A data frame with 100 rows and 17 columns:
+‘srl_muni’ Um data frame com 100 linhas e 17 colunas:
 
-- school:
+#### school
 
-  School of observation
+Escola onde foi realizada a observação
 
-- sex:
+#### sex
 
-  Sex - 1 for Masculine and 2 for Feminine
+Sexo - 1 para Masculino e 2 para Feminino
 
-- age:
+#### age
 
-  Age in years
+Idade em anos
 
-- weight_kg:
+#### weight_kg
 
-  Weight in kilograms (kg)
+Peso em kilogramas (kg)
 
-- height_m:
+#### height_m
 
-  Height in meters (m)
+Altura em metros (m)
 
-- bmi:
+#### bmi
 
-  Body Mass Index (BMI)
+Índice de Massa Corporal (IMC) - Body Mass Index (BMI)
 
-- bmi_status:
+#### bmi_status
 
-  Body Mass Index Status - A categorical description of the BMI
+Descrição categórica do Índice de Massa Corporal (IMC)
 
-- phv:
+#### phv
 
-  Peak Height Velocity (PHV) is a continuous variable, measured by age
-  (in years) relative to the peak height in the period where maximum
-  rate of growth occurs and this is an indication of maturity
+Peak Height Velocity (PHV) ou Pico de Velocidade do Crescimento (PVC) -
+é uma variável contínua, medida pela idade (em anos) relativa ao pico de
+altura no período onde ocorre máxima taxa de crescimento. É uma
+indicação de maturidade.
 
-- phv_state:
+#### phv_state
 
-  Categorical description for Peak Height Velocity (PHV)
+Descrição categórica para o PHV
 
-- eses:
+#### eses
 
-  Exercise Self-Efficacy Scale measures how confident the students are
-  with regard to carrying out regular physical activities and exercise,
-  measured by a psychometric scale
+Exercise Self-Efficacy Scale ou ECE-AF — Confiança para Envolvimento em
+Atividade Física, mede o quão confiantes os estudantes estão em relação
+a ter atividades físicas e exercícios. É medido por uma escala
+psicométrica.
 
-- pmc:
+#### pmc
 
-  Perceived Motor Competence (PMC) assesses the child's self-perception
-  regarding their ability to perform motor movements. Measured by a
-  psychometric scale
+Perceived Motor Competence (PMC) ou PCM — Percepção de Competência
+Motora, mede a própria percepção da criança sobre sua habilidade para
+executar movimentos motores. É medido por uma escala psciométrica.
 
-- kupa:
+#### kupa
 
-  Knowledge and Understanding of Physical Activity (KUPA) - Evaluates
-  knowledge regarding the benefits, safety, and engagement in physical
-  activity. Measured by scores obtained in objective questions
+Knowledge and Understanding of Physical Activity (KUPA) ou ECC-AF —
+Conhecimento e Compreensão sobre Atividade Física, avalia o conhecimento
+sobre benefícios, segurança e participação em atividades físicas. É
+medido pela pontuação em questões objetivas.
 
-- sb:
+#### sb
 
-  Sedentary Behavior - Evalutes the exposition time to sedentary
-  behaviors. Measured by psychometric scale
+Sedentary Behavior (SB) ou Comportamento Sedentário (CS). Avalia o tempo
+de exposição a comportamentos sedentários. É medido por uma escala
+psicométrica.
 
-- pa:
+#### pa
 
-  Pyshical Activity (PA) - Level of physical activity ian children,
-  based on the frequency and duration of routine daily activities.
-  Measured by score on the physical activity frequency questions
+Physical Activity (PA) ou Atividade Física - Nível de atividade física
+da criança, com base em frequência e duração de atividades cotidianas.
+Medido por pontuação em questionário de frequência de atividade física.
 
-- mc:
+#### mc
 
-  Motor Competence - Supine To Stand (in seconds) - Measures the time
-  (in seconds) it takes for the child to stand up from the floor, from a
-  supine position to a standing position
+Competência Motora - Supine-To-Stand, corresponde a competência motora
+medida pelo tempo (em segundos) que a criança leva para se levantar do
+chão, da posição supina até a posição em pé.
 
-- tde:
+#### tde
 
-  Total Score on the TDE test - Measures reading level based on time and
-  accuracy in word reading
+Desempenho em Leitura. Mede o nível de leitura com base em tempo e
+acertos na leitura de palavras. Medido pela Pontuação total no teste
+TDE.
 
-- tde_categorical:
+#### tde_categorical
 
-  Categorical description of the TDE Score
+Descrição categórica do teste TDE.
 
-## Source
+### Fonte
 
 ALMEIDA, Thiago da Cruz de. Physical Literacy e desempenho em leitura de
-escolares amazônicos: um estudo de associação. 2024. 104 f. Dissertação
+escolares amazônicos: um estudo de associação. 2024. 104 f. Dissertação
 (Mestrado em Educação) - Universidade Federal do Amazonas, Manaus, 2024.
-Disponível em: https://tede.ufam.edu.br/handle/tede/10627.
+Disponível em: <https://tede.ufam.edu.br/handle/tede/10627>.
+
+### Exemplos
+
+``` r
+# Associação entre desempenho em leitura e aptidão física
+library(dplyr)
+library(ggplot2)
+library(amazonasdatahub)
+
+srl_muni %>%
+  select(where(is.numeric)) %>%
+  cor(use = "complete.obs") %>%
+  as.table() %>%
+  as.data.frame() %>%
+  ggplot(aes(Var1, Var2, fill = Freq)) +
+  geom_tile(color = "white") +
+  geom_text(aes(label = round(Freq, 2)), size = 4) +
+  scale_fill_gradient2(low = "#2b83ba", mid = "white", high = "#d7191c", midpoint = 0, limits = c(-1, 1)) +
+  theme_minimal() +
+  theme(axis.title = element_blank(), axis.text.x = element_text(angle = 45, hjust = 1), panel.grid = element_blank()) +
+  coord_fixed() +
+  labs(
+    title = "Associação de variáveis de competência motora"
+  )
+```
+
+![](srl_muni_files/figure-html/unnamed-chunk-2-1.png)

@@ -1,92 +1,98 @@
-# agriculture_amazonas - Plant production data from the Institute of Sustainable Agricultural and Forestry Development of Amazonas - IDAM (2023).
+# agriculture_amazonas
 
-This database, which is the consolidation of data from IDAM's activity
-reports, provides crop production data for crops that this institute
-considers a priority.
+Dados de produção vegetal do Instituto de Desenvolvimento Agropecuário e
+Florestal Sustentável do Amazonas (2023)
 
-## Usage
+### Descrição
+
+Esse banco de dados que é a consolidação de dados dos relatórios de
+atividades do IDAM, traz dados de produção vegetal de cultivos no qual
+esse instituto consideram prioritários.
+
+### Uso
 
 ``` r
 agriculture_amazonas
 ```
 
-## Format
+### Formato
 
-### \`agriculture_amazonas' A data frame with 1072 rows and 13 columns:
+‘agriculture_amazonas’ Um data frame com 1072 linhas e 13 colunas:
 
-- municipality:
+#### municipality
 
-  Municipality
+Município
 
-- local_unit:
+#### local_unit
 
-  Local Unit of the Institute
+Unidade Local do IDAM
 
-- n_beneficiary:
+#### n_beneficiary
 
-  Number of assisted beneficiaries
+Número de beneficiários assistidos
 
-- planted:
+#### planted
 
-  Planted area in hectares (ha)
+Área plantada em hectares (ha)
 
-- harvested:
+#### harvested
 
-  Harvested area in hectares (ha)
+Área colhida em hectares (ha)
 
-- production:
+#### production
 
-  Production (in the unit of measurement - measure)
+Produção (na unidade de medida - measure)
 
-- estimated_n_beneficiary:
+#### estimated_n_beneficiary
 
-  Estimate of the number of beneficiaries
+Estimativa para o número de beneficiários
 
-- estimated_planted:
+#### estimated_planted
 
-  Estimate of the planted area (ha)
+Estimativa para a área plantada (ha)
 
-- estimated_harvested:
+#### estimated_harvested
 
-  Estimate of the harvested area (ha)
+Estimativa para a área colhida (ha)
 
-- estimated_production:
+#### estimated_production
 
-  Estimate of production (in the unit of measurement - measure)
+Estimativa para a produção (na unidade de medida - measure)
 
-- measure:
+#### measure
 
-  Unit of Measurement of production
+Unidade de medida da produção
 
-- cultivation:
+#### cultivation
 
-  Cultivation
+Cultivo
 
-- year:
+#### year
 
-  Year of cultivation
+Ano do cultivo
 
-## Source
+### Fonte
 
 INSTITUTO DE DESENVOLVIMENTO AGROPECUÁRIO E FLORESTAL SUSTENTÁVEL DO
 ESTADO DO AMAZONAS (IDAM). Relatório de Atividades (RAT 23-2). Manaus:
 IDAM, 2023. Disponível em:
-https://www.idam.am.gov.br/biblioteca/relatorio-de-atividades-rat-23-2/.
+<https://www.idam.am.gov.br/biblioteca/relatorio-de-atividades-rat-23-2/>.
 
-## Examples
+### Exemplo
 
 ``` r
-# \donttest{
 # Cassava production plot (Gráfico de Produção de Mandioca)
+library(amazonasdatahub)
+
 mandioca_prod <- agriculture_amazonas[agriculture_amazonas$cultivation == "Mandioca", ]
 plot(
-  mandioca_prod$planted,
-  mandioca_prod$harvested,
-  xlab = "Planted area (hectare)",
-  ylab = "Harvested area (hectare)",
-  main = "Cassava production in Amazonas",
-  sub = "Planted area x Harvested Area"
+   mandioca_prod$planted,
+   mandioca_prod$harvested,
+   xlab = "Área plantada (hectare)",
+   ylab = "Área colhida (hectare)",
+   main = "Produção de mandioca no Amazonas",
+   sub = "Área plantada x Área colhida"
 )
-
-# }
 ```
+
+![](agriculture_amazonas_files/figure-html/unnamed-chunk-2-1.png)

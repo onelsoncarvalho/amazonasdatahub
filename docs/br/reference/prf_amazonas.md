@@ -1,148 +1,153 @@
-# prf_amazonas - Traffic accident data from Amazonas recorded by Federal Highway Police (2012-2025)
+# prf_amazonas
 
-Traffic accident data from Amazonas (2012-2025)
+Dados de acidentes registrados pela Polícia Rodoviária Federal no
+Amazonas em 2025
 
-## Usage
+### Descrição
+
+Registros feitos pela Polícia Rodoviária Federal sobre acidentes que
+aconteceram no Amazonas em 2025
+
+### Uso
 
 ``` r
 prf_amazonas
 ```
 
-## Format
+### Formato
 
-### \`prf_amazonas' A data frame with 116 rows and 30 columns:
+‘prf_amazonas’ Um data frame com 116 linhas e 30 variáveis:
 
-- id:
+#### school
 
-  Record ID
+#### id
 
-- date:
+Identificador do registro
 
-  Date of the record - yyyy-mm-dd
+#### date
 
-- days_of_week:
+Data do registro (aaaa-mm-dd)
 
-  Day of the week
+#### days_of_week
 
-- time:
+Dia da semana
 
-  Hour of the record
+#### time
 
-- federative_unit:
+Hora do registro
 
-  Federative unit (UF)
+#### federative_unit
 
-- br:
+Unidade federativa (UF)
 
-  Federal Highway
+#### br
 
-- km:
+Rodovia Federal (BR)
 
-  Kilometer of BR
+#### km
 
-- municipality:
+Quilômetro da BR
 
-  Municipality
+#### municipality
 
-- accident_cause:
+Município
 
-  Accident cause
+#### accident_cause
 
-- accident_type:
+Causa do acidente
 
-  Accident type
+#### accident_type
 
-- accident_classification:
+Tipo de acidente
 
-  Accident classification: victims, no victims, unharmed victims, fatal
-  victims
+#### accident_classification
 
-- road_direction:
+Classificação do acidente: com vítimas, sem vítimas, vítimas ilesas,
+vítimas fatais
 
-  Road direction
+#### road_direction
 
-- weather:
+Sentido da via
 
-  Weather conditions at the time of the accident
+#### weather
 
-- track_type:
+Condições meteorológicas no momento do acidente
 
-  Track type: Simples, Múltipla ou Dupla
+#### track_type
 
-- track_layout:
+Tipo de pista: Simples, Múltipla ou Dupla
 
-  Track layout
+#### track_layout
 
-- land_use:
+Traçado da pista
 
-  Land use
+#### land_use
 
-- people:
+Uso do solo
 
-  People involved in the accident
+#### people
 
-- deceased:
+Pessoas envolvidas no acidente
 
-  Death toll
+#### deceased
 
-- minor_injuries:
+Número de mortos
 
-  Number of victims with minor injuries
+#### minor_injuries
 
-- serious_injuries:
+Número de vítimas com ferimentos leves
 
-  Number of victims with serious injuries
+#### serious_injuries
 
-- unharmed:
+Número de vítimas com ferimentos graves
 
-  Number of unharmed victims
+#### unharmed
 
-- ignored:
+Número de vítimas ilesas
 
-  Ignored
+#### ignored
 
-- harmed:
+Ignorado
 
-  Number of harmed victims
+#### harmed
 
-- latitude:
+Número de vítimas feridas
 
-  Latitude
+#### latitude
 
-- longitude:
+Latitude
 
-  Longitude
+#### longitude
 
-- regional:
+Longitude
 
-  Superintendency of the Federal Highway Police of Brazil
+#### regional
 
-- police_station:
+Superintendência da Polícia Rodoviária Federal do Brasil
 
-  Police station where the report was filed
+#### police_station
 
-- operating_unit:
+Delegacia onde o registro foi realizado
 
-  Operating unit and police station
+#### operating_unit
 
-## Source
+Unidade operacional e delegacia responsável
+
+### Fonte
 
 Brasil. Polícia Rodoviária Federal (PRF). Dados Abertos da PRF:
 Acidentes de Trânsito.
-https://www.gov.br/prf/pt-br/acesso-a-informacao/dados-abertos/dados-abertos-da-prf.
+<https://www.gov.br/prf/pt-br/acesso-a-informacao/dados-abertos/dados-abertos-da-prf>.
 
-## Examples
+### Exemplos
 
 ``` r
-# \donttest{
-# Accident count by weather condition
-# Loading dplyr and ggplot
 require(dplyr)
-require(ggplot2)
 require(forcats)
-#> Loading required package: forcats
+require(ggplot2)
+require(amazonasdatahub)
 
-# Counting accidents by weather condition and ploting
+# Contando acidentes agrupados por condicao climatica e plotando o grafico
 prf_amazonas %>%
   count(weather) %>%
   mutate(
@@ -153,10 +158,10 @@ prf_amazonas %>%
   geom_text(aes(label = n), vjust = -0.5) +
   theme_minimal() +
   labs(
-    title = "Accident count by weather condition",
-    x = "Weather",
-    y = "Count"
+    title = "Contagem de acidentes por condição climática",
+    x = "Condição climática",
+    y = "Contagem"
   )
-
-# }
 ```
+
+![](prf_amazonas_files/figure-html/unnamed-chunk-2-1.png)

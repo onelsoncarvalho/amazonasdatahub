@@ -1,64 +1,56 @@
-# aids_amazonas - A dataset of AIDS occurrences from 2011 to 2023 in Amazonas
+# aids_amazonas
 
-This dataset contains data of the AIDS occurrences in each municipality
-from Amazonas.
+Uma base de dados de ocorrências de AIDS de 2011 a 2023 no Amazonas.
 
-## Usage
+### Descrição
+
+Essa base de dados possui registros das ocorrências de AIDS de 2011 a
+2023 em cada município do Amazonas.
+
+### Uso
 
 ``` r
 aids_amazonas
 ```
 
-## Format
+### Formato
 
-### \`aids_amazonas' A data frame with 1612 rows and 5 columns:
+‘aids_amazonas’ Um data frame com 1612 linhas e 5 colunas:
 
-- code_muni:
+#### code_muni
 
-  Municipality code
+Código do município
 
-- name_muni:
+#### name_muni
 
-  Municipality name
+Nome do município
 
-- cases:
+#### cases
 
-  Case count
+Contagem de casos
 
-- gender:
+#### gender
 
-  Gender of the infected individual - M for Male and F for female
+Gênero do indivíduo (M para Masculino e F para Feminino)
 
-- year:
+#### year
 
-  Year of observation
+Ano da observação
 
-## Source
+### Fonte
 
 BRASIL. Ministério da Saúde. Departamento de HIV, Aids, Tuberculose,
 Hepatites Virais e Infecções Sexualmente Transmissíveis. Indicadores
-HIV, Aids. Available in: https://indicadores.aids.gov.br/.
+HIV, Aids. Available in: <https://indicadores.aids.gov.br/>.
 
-## Examples
+### Exemplos
 
 ``` r
-# \donttest{
-# Aids - case count in Manaus
-# Loading dplyr and ggplot to structure the data
 require(dplyr)
-#> Loading required package: dplyr
-#> 
-#> Attaching package: ‘dplyr’
-#> The following objects are masked from ‘package:stats’:
-#> 
-#>     filter, lag
-#> The following objects are masked from ‘package:base’:
-#> 
-#>     intersect, setdiff, setequal, union
 require(ggplot2)
-#> Loading required package: ggplot2
+require(amazonasdatahub)
 
-# Filtering by municipality and plotting case count by gender
+# Filtrando por município e agrupando por gênero
 aids_amazonas %>%
   filter(name_muni == "Manaus") %>%
   group_by(gender) %>%
@@ -67,11 +59,11 @@ aids_amazonas %>%
   scale_color_manual(values = c("blue", "red")) +
   theme_minimal() +
   labs(
-    title = "AIDS ocurrences in Manaus (2011-2023)",
-    x = "Year",
-    y = "Case count",
-    color = "Gender"
+    title = "Incidência de AIDS no Amazonas (2011-2023)",
+    x = "Ano",
+    y = "Quantidade de casos",
+    color = "Gênero"
   )
-
-# }
 ```
+
+![](aids_amazonas_files/figure-html/unnamed-chunk-2-1.png)

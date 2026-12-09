@@ -1,174 +1,178 @@
-# malaria_amazonas - An integrated dataset of malaria notifications in the state of Amazonas
+# malaria_amazonas
 
-This dataset contains medical records of patients who underwent malaria
-screening tests in the Legal Amazon. The data in this dataset were
-filtered to include only the cases reported in the state of Amazonas and
-for patients who reside specifically in the state of Amazonas between
-2014 and 2019.
+Uma base de dados integrada das notificações de malária no estado do
+Amazonas.
 
-## Usage
+### Descrição
+
+Essa base de dados contém registros médicos de pacientes que realizaram
+testes de triagem para malária na Amazônia Legal. Os dados deste
+conjunto foram filtrados para incluir apenas os casos registrados no
+estado do Amazonas entre 2014 e 2019 e de pacientes que residem
+especificamente no estado do Amazonas.
+
+### Uso
 
 ``` r
 malaria_amazonas
 ```
 
-## Format
+### Formato
 
-### \`malaria_amazonas' A data frame with 551633 rows and 35 columns:
+‘malaria_amazonas’ Um data frame com 551633 linhas e 35 colunas.
 
-- notification_hr:
+#### notification_state
 
-  Health region of notification
+Estado da notificação
 
-- notification_county:
+#### notification_county
 
-  County of notification
+Município da notificação
 
-- infection_state:
+#### infection_state
 
-  Probable state where the patient was infected
+Estado provável onde o paciente foi infectado
 
-- infection_hr:
+#### infection_hr
 
-  Probable health region where the patient was infected
+Região de saúde provável onde o paciente foi infectado
 
-- infection_county:
+#### infection_county
 
-  Probable county where the patient was infected
+Município provável onde o paciente foi infectado
 
-- home_hr:
+#### home_hr
 
-  Health region of residence of the patient
+Região de saúde de residência do paciente
 
-- home_county:
+#### home_county
 
-  County of residence of the patient
+Município de residência do paciente
 
-- exam_interval:
+#### exam_interval
 
-  Time interval between notification and examination
+Intervalo de tempo entre a notificação e o exame
 
-- treatment_interval:
+#### treatment_interval
 
-  Time interval between examination and beginning of treatment
+Intervalo de tempo entre o exame e o início do tratamento
 
-- notification_interval:
+#### notification_interval
 
-  Time interval between symptom and notification
+Intervalo de tempo entre os sintomas e a notificação
 
-- notification_month:
+#### notification_month
 
-  Month in which the notification was recorded
+Mês em que a notificação foi registrada
 
-- notification_year:
+#### notification_year
 
-  Year in which the notification was recorded
+Ano em que a notificação foi registrada
 
-- symptom_month:
+#### symptom_month
 
-  Month in which the patient felt the first symptoms of malaria
+Mês em que o paciente sentiu os primeiros sintomas da malária
 
-- symptom_year:
+#### symptom_year
 
-  Year in which the patient felt the first symptoms of malaria
+Ano em que o paciente sentiu os primeiros sintomas da malária
 
-- exam_month:
+#### exam_month
 
-  Month in which the examination was performed
+Mês em que o exame foi realizado
 
-- exam_year:
+#### exam_year
 
-  Year in which the examination was performed
+Ano em que o exame foi realizado
 
-- treatment_month:
+#### treatment_month
 
-  Month in which the treatment started
+Mês em que o tratamento foi iniciado
 
-- treatment_year:
+#### treatment_year
 
-  Year in which the treatment started
+Ano em que o tratamento foi iniciado
 
-- migration:
+#### migration
 
-  Health region of residence different than that of notification
+Região de saúde de residência diferente da de notificação
 
-- exam_result:
+#### exam_result
 
-  Result of examination
+Resultado do exame
 
-- detection_type:
+#### detection_type
 
-  Type of detection
+Tipo de detecção
 
-- exam_type:
+#### exam_type
 
-  Type of examination
+Tipo de exame
 
-- symptom:
+#### symptom
 
-  Indicates if the patient felt a symptom
+Indica se o paciente sentiu algum sintoma
 
-- hemiparasite:
+#### hemiparasite
 
-  The result of the examination for other hemiparasites
+Resultado do exame para outros hemiparasitas
 
-- previous_treatment:
+#### previous_treatment
 
-  Previous treatment for P. vivax or P.falciparum
+Tratamento anterior para P. vivax ou P. falciparum
 
-- occupation:
+#### occupation
 
-  Main activity in the last 15 days
+Atividade principal nos últimos 15 dias
 
-- education_level:
+#### education_level
 
-  Level of education of the patient
+Nível de escolaridade do paciente
 
-- age:
+#### age
 
-  Interval of the age of the patient
+Faixa etária do paciente
 
-- race:
+#### race
 
-  Race/color of the patient
+Raça/cor do paciente
 
-- gender:
+#### gender
 
-  Gender of the patient
+Gênero do paciente
 
-- pregnancy:
+#### pregnancy
 
-  Indicates pregnancy and the gestational age
+Indica a gravidez e a idade gestacional
 
-- crosses:
+#### crosses
 
-  Indicates the amount of parasitemia in crosses
+Indica a quantidade de parasitemia em cruzes
 
-- cvl_case:
+#### cvl_case
 
-  Indicates the existence of cases of canine visceral leishmaniasis
+Indica a existência de casos de leishmaniose visceral canina
 
-- scheme:
+#### scheme
 
-  Indicates the treatment scheme employed
+Indica o esquema de tratamento empregado
 
-- qty_parasites:
+#### qty_parasites
 
-  Indicates the number of parasites per mm^3
+Indica o número de parasitas por mm³
 
-## Source
+### Fonte
 
 Lais Baroni, M. P. (2020). An Integrated Dataset of Malaria
 Notifications in the Legal Amazon (Dataset). Synapse.
-https://doi.org/10.7303/SYN21552203
+<https://doi.org/10.7303/SYN21552203>
 
-## Examples
+### Exemplos
 
 ``` r
-# \donttest{
-# Bar plot of malaria tests results (2019)
 library(dplyr)
 library(ggplot2)
+library(amazonasdatahub)
 
 malaria_amazonas %>%
   filter(exam_year == 2019) %>%
@@ -181,14 +185,11 @@ malaria_amazonas %>%
   ) +
   theme_minimal() +
   labs(
-    title = "Results of malaria tests conducted in 2019",
-    subtitle = "Documented cases in Amazonas and of patients residing in the state",
-    x = "Result",
-    y = "Count"
+    title = "Resultados dos testes de malaria realizados em 2019",
+    subtitle = "Casos documentados no Amazonas de pacientes que residem no Estado",
+    x = "Resultado",
+    y = "Contagem"
   )
-
-
-
-
-# }
 ```
+
+![](malaria_amazonas_files/figure-html/unnamed-chunk-2-1.png)
